@@ -1,0 +1,16 @@
+{
+  "dosya_türlerine_göre_adet": {
+    "csv": 127,
+    "docx": 17,
+    "ipynb": 67,
+    "json": 17,
+    "md": 3,
+    "pdf": 5,
+    "png": 392,
+    "txt": 13,
+    "xlsx": 15
+  },
+  "toplam_dosya_adedi": 656,
+  "toplam_klasör_adedi": 89,
+  "toplam_proje_boyutu_bytes": 200191991
+}

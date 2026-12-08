@@ -1,0 +1,664 @@
+maritime_co2_emissions
+|-- bilimsel_literatür
+|   |-- load_factor_%20_and_ımo_formül.pdf
+|   |-- ocean_eng_journal.pdf
+|   |-- ocean_engineering_sf_notlar.docx
+|   `-- yardımcı_makine_am_oranı.pdf
+|-- kaynak_kodları
+|   |-- notebooks
+|   |   |-- 00_ilk_arge
+|   |   |   |-- csv_check.ipynb
+|   |   |   |-- deney_a_arge.ipynb
+|   |   |   |-- deney_b_arge.ipynb
+|   |   |   |-- deney_c_arge.ipynb
+|   |   |   |-- deney_e_arge.ipynb
+|   |   |   |-- deney_fe_hpt_arge.ipynb
+|   |   |   |-- deney_shap_arge.ipynb
+|   |   |   |-- körfez_gemi_emisyon_tahmin.ipynb
+|   |   |   |-- ml_veri_oluşturma.ipynb
+|   |   |   `-- model_performans_arge.ipynb
+|   |   |-- 00_veri_analiz
+|   |   |   |-- grafik_çıktıları
+|   |   |   |   |-- aylara_göre_toplam_gemi_sefer_sayısı.png
+|   |   |   |   |-- aylara_göre_toplam_gemi_sefer_sayısı_ing.png
+|   |   |   |   |-- co2_emisyon_dağılım_grafiği.png
+|   |   |   |   |-- co2_emisyon_dağılım_grafiği_ing.png
+|   |   |   |   |-- dalga_yüksekliklerinin_günlere_göre_dağılımı.png
+|   |   |   |   |-- dalga_yüksekliklerinin_günlere_göre_dağılımı_ing.png
+|   |   |   |   |-- gemi_boylarına_göre_gemi_sayıları_dağılımı.png
+|   |   |   |   |-- gemi_boylarına_göre_gemi_sayıları_dağılımı_ing.png
+|   |   |   |   |-- gemi_draft_istatistik_rapor.txt
+|   |   |   |   |-- gemi_draft_uzunlukları_dağılımı.png
+|   |   |   |   |-- gemi_draft_uzunlukları_dağılımı_ing.png
+|   |   |   |   |-- gemi_gross_tonajlarına_göre_gemi_sayıları_dağılımı.png
+|   |   |   |   |-- gemi_gross_tonajlarına_göre_gemi_sayıları_dağılımı_ing.png
+|   |   |   |   |-- gemi_seyir_süre_istatistik_rapor.txt
+|   |   |   |   |-- gemi_trafiğinin_en_yüksek_olduğu_ay.txt
+|   |   |   |   |-- gemi_transit_seyir_süreleri_dağılımı.png
+|   |   |   |   |-- gemi_transit_seyir_süreleri_dağılımı.txt
+|   |   |   |   |-- gemi_transit_seyir_süreleri_dağılımı_6_saat.png
+|   |   |   |   |-- gemi_transit_seyir_süreleri_dağılımı_6_saat_ing.png
+|   |   |   |   |-- gemi_transit_seyir_süreleri_dağılımı_tnk.png
+|   |   |   |   |-- gemi_transit_seyir_süreleri_dağılımı_tnk.txt
+|   |   |   |   |-- gemi_türlerine_göre_gemi_sayıları_dağılımı.png
+|   |   |   |   |-- gemi_türlerine_göre_gemi_sayıları_dağılımı_ing.png
+|   |   |   |   |-- gemi_yaşlarına_göre_gemi_sayıları_dağılımı.png
+|   |   |   |   |-- gemi_yaşlarına_göre_gemi_sayıları_dağılımı_ing.png
+|   |   |   |   |-- günlere_göre_toplam_gemi_seferi_sayısı.png
+|   |   |   |   |-- günlere_göre_toplam_gemi_seferi_sayısı_ing.png
+|   |   |   |   |-- günün_saatlerine_göre_toplam_gemi_seferi_sayısı.png
+|   |   |   |   |-- günün_saatlerine_göre_toplam_gemi_seferi_sayısı_ing.png
+|   |   |   |   |-- IMO_kodu_özellik_farklılıkları.txt
+|   |   |   |   |-- istatistik_rapor.txt
+|   |   |   |   |-- logaritmik_co2_emisyon_dağılım_grafiği.png
+|   |   |   |   |-- logaritmik_co2_emisyon_dağılım_grafiği_ing.png
+|   |   |   |   |-- motor_gücü_emisyon.png
+|   |   |   |   |-- motor_gücü_emisyon_ing.png
+|   |   |   |   |-- motor_gücü_süre_çarpımı_emisyon.png
+|   |   |   |   |-- motor_gücü_süre_çarpımı_emisyon_ing.png
+|   |   |   |   |-- motor_gücüne_göre_gemi_sayıları_dağılımı.png
+|   |   |   |   |-- motor_gücüne_göre_gemi_sayıları_dağılımı_ing.png
+|   |   |   |   |-- rüzgar_hızlarının_günlere_göre_dağılımı.png
+|   |   |   |   |-- rüzgar_hızlarının_günlere_göre_dağılımı_ing.png
+|   |   |   |   |-- seyir_süresi_emisyon.png
+|   |   |   |   |-- seyir_süresi_emisyon_ing.png
+|   |   |   |   |-- yüksek_dalga_ve_rüzgar_hızı_tarihleri.txt
+|   |   |   |   |-- yüksek_dalga_yüksekliği_tarihleri.txt
+|   |   |   |   |-- yüksek_gemi_trafik_saatleri.txt
+|   |   |   |   |-- yüksek_gemi_trafik_tarihleri.txt
+|   |   |   |   `-- yüksek_rüzgar_hızı_tarihleri.txt
+|   |   |   `-- körfez_gemi_veri_analizi.ipynb
+|   |   |-- 01_baselines
+|   |   |   |-- deney_a_baseline.ipynb
+|   |   |   `-- deney_b_baseline.ipynb
+|   |   |-- 02_model_deneyleri
+|   |   |   |-- deney_c_p99_ölçek_hassasiyet.ipynb
+|   |   |   `-- deney_d_log_hedef.ipynb
+|   |   |-- 03_hata_analizleri
+|   |   |   |-- deney_e1_eşleştirilmiş_hata_analizi.ipynb
+|   |   |   |-- deney_e2_ölçek_artık_analizi.ipynb
+|   |   |   |-- deney_e3_gemi_türü_artık_analizi.ipynb
+|   |   |   `-- deney_e4_bağıl_hata_analizi.ipynb
+|   |   |-- 04_formül_yakınlık
+|   |   |   `-- deney_e5_kontrollu_formül_grid_analizi.ipynb
+|   |   |-- 05_diğer_deneyler
+|   |   |-- 06_deney_b_ince_ayarlar
+|   |   |   `-- deney_b_ince_ayarlar_döngü_cv.ipynb
+|   |   |-- 07_deney_c_xgboost
+|   |   |   |-- deney_c1_eslestirilmis_hat_analizi.ipynb
+|   |   |   `-- deney_c1_xgboost_temel_modeli.ipynb
+|   |   |-- 08_deney_FE_HPT
+|   |   |   |-- deney_fe_hpt_tani_ve_optimizasyon.ipynb
+|   |   |   `-- Untitled.ipynb
+|   |   |-- 09_deney_f_shap_analizi
+|   |   |   `-- deney_f_shap_analizi.ipynb
+|   |   |-- 10_deney_f_shap_duyarlılık_analizi
+|   |   |   `-- deney_f_shap_duyarlılık_analizi.ipynb
+|   |   `-- 11_deney_ek_FE
+|   |       |-- kaynak_kodları
+|   |       |   `-- sonuçlar
+|   |       |       `-- deney_ek_fe
+|   |       |           `-- deney_ek_gemi_karakteristikleri_r2
+|   |       |               `-- grafikler
+|   |       |-- deney_ek_fe.ipynb
+|   |       |-- deney_ek_fe_artık_deger_teşhis.ipynb
+|   |       |-- deney_ek_fe_gemi_özellikleri_r2.ipynb
+|   |       |-- deney_ek_fe_korelasyon_analizi.ipynb
+|   |       `-- deney_ek_fe_SHAP_analizi.ipynb
+|   |-- sonuçlar
+|   |   |-- deney_a
+|   |   |   |-- deney_a_co2_capraz_dogrulama_kat_sonuclari.csv
+|   |   |   |-- deney_a_co2_capraz_dogrulama_tahminleri.csv
+|   |   |   `-- deney_a_co2_model_performans_ozeti.csv
+|   |   |-- deney_b
+|   |   |   |-- baseline
+|   |   |   |   |-- deney_b_co2_capraz_dogrulama_kat_sonuclari.csv
+|   |   |   |   |-- deney_b_co2_capraz_dogrulama_tahminleri.csv
+|   |   |   |   |-- deney_b_co2_model_performans_ozeti.csv
+|   |   |   |   |-- deney_b_en_buyuk_20_hata.csv
+|   |   |   |   |-- deney_b_gemi_turune_gore_hata.csv
+|   |   |   |   `-- deney_b_hedef_desiline_gore_hata.csv
+|   |   |   `-- deney_bHT
+|   |   |       |-- ayarlanmis_dis_kat_metrikleri.csv
+|   |   |       |-- ayarlanmis_dis_kat_tahminleri.csv
+|   |   |       |-- dogrulama_kaydi.json
+|   |   |       |-- karsilastirma_karar_ozeti.json
+|   |   |       |-- katlara_gore_secilen_parametreler.csv
+|   |   |       |-- sabitlenmis_dis_kat_verisi.csv
+|   |   |       |-- temel_ve_ayarlanmis_eslestirilmis_tahminler.csv
+|   |   |       |-- temel_ve_ayarlanmis_kat_metrikleri.csv
+|   |   |       `-- temel_ve_ayarlanmis_toplu_metrikler.csv
+|   |   |-- deney_c
+|   |   |   |-- deney_c_kat_segment_sonuclari.csv
+|   |   |   |-- deney_c_oof_performans_ozeti.csv
+|   |   |   `-- deney_c_oof_tahminleri.csv
+|   |   |-- deney_c_xgboost
+|   |   |   |-- eslestirilmis_tahmin_ve_hatalar.csv
+|   |   |   |-- gemi_turune_gore_model_karsilastirmasi.csv
+|   |   |   |-- genel_model_karsilastirmasi.csv
+|   |   |   |-- gozlem_bazinda_daha_iyi_model_sayilari.csv
+|   |   |   |-- hedef_dilimlerine_gore_model_karsilastirmasi.csv
+|   |   |   |-- kat_bazinda_model_karsilastirmasi.csv
+|   |   |   |-- veri_eslesme_kontrolleri.json
+|   |   |   |-- xgboost_en_buyuk_30_mutlak_hata.csv
+|   |   |   |-- xgboost_rfye_gore_en_cok_kotulasan_30.csv
+|   |   |   |-- xgboost_temel_ayarlar.json
+|   |   |   |-- xgboost_temel_dis_kat_tahminleri.csv
+|   |   |   |-- xgboost_temel_kat_metrikleri.csv
+|   |   |   `-- xgboost_temel_toplu_metrikler.csv
+|   |   |-- deney_d
+|   |   |   |-- deney_d_co2_capraz_dogrulama_kat_sonuclari.csv
+|   |   |   |-- deney_d_co2_capraz_dogrulama_tahminleri.csv
+|   |   |   `-- deney_d_co2_model_performans_ozeti.csv
+|   |   |-- deney_e1
+|   |   |   |-- deney_e1_en_buyuk_hatalar.csv
+|   |   |   |-- deney_e1_gemi_turu_analizi.csv
+|   |   |   |-- deney_e1_genel_sonuclar.csv
+|   |   |   |-- deney_e1_guc_sure_analizi.csv
+|   |   |   `-- deney_e1_kat_sonuclari.csv
+|   |   |-- deney_e2
+|   |   |   `-- deney_e2_olcege_gore_artik_analizi.csv
+|   |   |-- deney_e3
+|   |   |   |-- deney_e3_model_bazinda_sonuclar.csv
+|   |   |   `-- deney_e3_model_bazinda_yeterli_ornekler.csv
+|   |   |-- deney_e4
+|   |   |   `-- deney_e4_goreceli_hata_sonuclari.csv
+|   |   |-- deney_e5
+|   |   |   |-- deney_e5_grid_tahminleri.csv
+|   |   |   `-- deney_e5_model_ozet.csv
+|   |   |-- deney_ek_fe
+|   |   |   |-- artik_hata_tanilamalari
+|   |   |   |   |-- grafikler
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a0_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a0_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a0_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a0_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a0_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a0_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a1_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a1_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a1_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a1_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a1_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a1_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a2_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a2_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a2_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a2_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a2_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a2_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a3_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a3_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a3_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a3_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a3_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_random_forest_fe-a3_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a0_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a0_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a0_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a0_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a0_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a0_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a1_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a1_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a1_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a1_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a1_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a1_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a2_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a2_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a2_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a2_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a2_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a2_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a3_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a3_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a3_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a3_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a3_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tnk_xgboost_fe-a3_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a0_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a0_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a0_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a0_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a0_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a0_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a1_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a1_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a1_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a1_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a1_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a1_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a2_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a2_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a2_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a2_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a2_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a2_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a3_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a3_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a3_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a3_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a3_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_random_forest_fe-a3_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a0_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a0_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a0_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a0_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a0_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a0_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a1_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a1_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a1_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a1_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a1_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a1_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a2_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a2_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a2_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a2_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a2_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a2_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a3_artiklar_gercek_Eptye_gore.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a3_artiklar_gercek_Eptye_gore_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a3_kantillere_gore_tahmin_yanliligi.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a3_kantillere_gore_tahmin_yanliligi_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_fe-a3_mutlak_yuzde_hata_gercek_Eptye_gore.png
+|   |   |   |   |   `-- df_tum_xgboost_fe-a3_mutlak_yuzde_hata_gercek_Eptye_gore_ing.png
+|   |   |   |   |-- artik_hata_tanilama_kaydi.json
+|   |   |   |   |-- artik_hata_tanilamalari_ozet.csv
+|   |   |   |   |-- artik_hata_tanilamalari_satir_bazli.csv
+|   |   |   |   |-- Ept_kantillerine_gore_tahmin_yanliligi.csv
+|   |   |   |   `-- her_konfigurasyon_icin_en_buyuk_50_hata.csv
+|   |   |   |-- deney_ek_fe_korelasyon
+|   |   |   |   |-- grafikler
+|   |   |   |   |   |-- df_tnk_FE-A0_pearson_heatmap.png
+|   |   |   |   |   |-- df_tnk_FE-A0_pearson_heatmap_ing.png
+|   |   |   |   |   |-- df_tnk_FE-A0_spearman_heatmap.png
+|   |   |   |   |   |-- df_tnk_FE-A0_spearman_heatmap_ing.png
+|   |   |   |   |   |-- df_tnk_FE-A1_pearson_heatmap.png
+|   |   |   |   |   |-- df_tnk_FE-A1_pearson_heatmap_ing.png
+|   |   |   |   |   |-- df_tnk_FE-A1_spearman_heatmap.png
+|   |   |   |   |   |-- df_tnk_FE-A1_spearman_heatmap_ing.png
+|   |   |   |   |   |-- df_tnk_FE-A2_pearson_heatmap.png
+|   |   |   |   |   |-- df_tnk_FE-A2_pearson_heatmap_ing.png
+|   |   |   |   |   |-- df_tnk_FE-A2_spearman_heatmap.png
+|   |   |   |   |   |-- df_tnk_FE-A2_spearman_heatmap_ing.png
+|   |   |   |   |   |-- df_tnk_FE-A3_pearson_heatmap.png
+|   |   |   |   |   |-- df_tnk_FE-A3_pearson_heatmap_ing.png
+|   |   |   |   |   |-- df_tnk_FE-A3_spearman_heatmap.png
+|   |   |   |   |   |-- df_tnk_FE-A3_spearman_heatmap_ing.png
+|   |   |   |   |   |-- df_tüm_FE-A0_pearson_heatmap.png
+|   |   |   |   |   |-- df_tüm_FE-A0_pearson_heatmap_ing.png
+|   |   |   |   |   |-- df_tüm_FE-A0_spearman_heatmap.png
+|   |   |   |   |   |-- df_tüm_FE-A0_spearman_heatmap_ing.png
+|   |   |   |   |   |-- df_tüm_FE-A1_pearson_heatmap.png
+|   |   |   |   |   |-- df_tüm_FE-A1_pearson_heatmap_ing.png
+|   |   |   |   |   |-- df_tüm_FE-A1_spearman_heatmap.png
+|   |   |   |   |   |-- df_tüm_FE-A1_spearman_heatmap_ing.png
+|   |   |   |   |   |-- df_tüm_FE-A2_pearson_heatmap.png
+|   |   |   |   |   |-- df_tüm_FE-A2_pearson_heatmap_ing.png
+|   |   |   |   |   |-- df_tüm_FE-A2_spearman_heatmap.png
+|   |   |   |   |   |-- df_tüm_FE-A2_spearman_heatmap_ing.png
+|   |   |   |   |   |-- df_tüm_FE-A3_pearson_heatmap.png
+|   |   |   |   |   |-- df_tüm_FE-A3_pearson_heatmap_ing.png
+|   |   |   |   |   |-- df_tüm_FE-A3_spearman_heatmap.png
+|   |   |   |   |   `-- df_tüm_FE-A3_spearman_heatmap_ing.png
+|   |   |   |   |-- Ept_ile_korelasyon_ozeti.csv
+|   |   |   |   |-- korelasyon_eksik_veri_ozeti.csv
+|   |   |   |   `-- yuksek_korelasyonlu_ozellik_ciftleri.csv
+|   |   |   |-- deney_ek_fe_shap
+|   |   |   |   |-- grafikler
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_beeswarm.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_beeswarm_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_dependence_gemi_türü.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_dependence_gemi_türü_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A0_global_onem.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_beeswarm.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_beeswarm_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_dependence_gemi_gross_tonajı.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_dependence_gemi_gross_tonajı_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A1_global_onem.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_beeswarm.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_beeswarm_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_dependence_gemi_türü.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_dependence_gemi_türü_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A2_global_onem.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_beeswarm.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_beeswarm_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_dependence_gemi_gross_tonajı.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_dependence_gemi_gross_tonajı_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tnk_random_forest_FE-A3_global_onem.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_beeswarm.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_beeswarm_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_dependence_gemi_türü.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_dependence_gemi_türü_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A0_global_onem.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_beeswarm.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_beeswarm_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_dependence_gemi_gross_tonajı.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_dependence_gemi_gross_tonajı_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A1_global_onem.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_beeswarm.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_beeswarm_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_dependence_gemi_türü.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_dependence_gemi_türü_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A2_global_onem.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_beeswarm.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_beeswarm_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_dependence_gemi_gross_tonajı.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_dependence_gemi_gross_tonajı_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tnk_xgboost_FE-A3_global_onem.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A0_beeswarm.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A0_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A0_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A0_dependence_gemi_türü.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A0_dependence_gemi_türü_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A0_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A0_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A0_global_onem.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A1_beeswarm.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A1_dependence_gemi_boyu.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A1_dependence_gemi_boyu_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A1_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A1_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A1_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A1_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A1_global_onem.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A2_beeswarm.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A2_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A2_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A2_dependence_gemi_türü.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A2_dependence_gemi_türü_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A2_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A2_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A2_global_onem.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A3_beeswarm.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A3_dependence_gemi_boyu.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A3_dependence_gemi_boyu_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A3_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A3_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A3_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A3_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tum_random_forest_FE-A3_global_onem.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A0_beeswarm.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A0_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A0_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A0_dependence_gemi_türü.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A0_dependence_gemi_türü_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A0_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A0_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A0_global_onem.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A1_beeswarm.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A1_dependence_gemi_boyu.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A1_dependence_gemi_boyu_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A1_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A1_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A1_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A1_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A1_global_onem.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A2_beeswarm.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A2_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A2_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A2_dependence_gemi_türü.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A2_dependence_gemi_türü_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A2_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A2_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A2_global_onem.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A3_beeswarm.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A3_dependence_gemi_boyu.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A3_dependence_gemi_boyu_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A3_dependence_gemi_seyir_süresi_saat.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A3_dependence_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A3_dependence_motor_gücü_kW.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A3_dependence_motor_gücü_kW_ing.png
+|   |   |   |   |   |-- df_tum_xgboost_FE-A3_global_onem.png
+|   |   |   |   |   |-- df_tüm_random_forest_FE-A0_beeswarm_ing.png
+|   |   |   |   |   |-- df_tüm_random_forest_FE-A1_beeswarm_ing.png
+|   |   |   |   |   |-- df_tüm_random_forest_FE-A2_beeswarm_ing.png
+|   |   |   |   |   |-- df_tüm_random_forest_FE-A3_beeswarm_ing.png
+|   |   |   |   |   |-- df_tüm_xgboost_FE-A0_beeswarm_ing.png
+|   |   |   |   |   |-- df_tüm_xgboost_FE-A1_beeswarm_ing.png
+|   |   |   |   |   |-- df_tüm_xgboost_FE-A2_beeswarm_ing.png
+|   |   |   |   |   `-- df_tüm_xgboost_FE-A3_beeswarm_ing.png
+|   |   |   |   |-- shap_deney_kaydi.json
+|   |   |   |   |-- shap_dis_kat_ozeti.csv
+|   |   |   |   |-- shap_global_onem.csv
+|   |   |   |   |-- shap_onem_sirasi_karsilastirma.csv
+|   |   |   |   `-- shap_oof_degerleri.csv
+|   |   |   |-- deney_ek_gemi_karakteristikleri_r2
+|   |   |   |   |-- grafikler
+|   |   |   |   |   |-- df_tnk_gemi_karakteristikleri_r2.png
+|   |   |   |   |   |-- df_tnk_gemi_karakteristikleri_r2_ing.png
+|   |   |   |   |   |-- df_tum_gemi_karakteristikleri_r2.png
+|   |   |   |   |   `-- df_tum_gemi_karakteristikleri_r2_ing.png
+|   |   |   |   |-- deney_kaydi.json
+|   |   |   |   |-- gemi_karakteristikleri_r2_kat_metrikleri.csv
+|   |   |   |   |-- gemi_karakteristikleri_r2_oof_tahminleri.csv
+|   |   |   |   `-- gemi_karakteristikleri_r2_ozeti.csv
+|   |   |   |-- grafikler
+|   |   |   |   |-- df_tnk_random_forest_2x2.png
+|   |   |   |   |-- df_tnk_random_forest_2x2_ing.png
+|   |   |   |   |-- df_tnk_random_forest_FE-A0.png
+|   |   |   |   |-- df_tnk_random_forest_FE-A0_ing.png
+|   |   |   |   |-- df_tnk_random_forest_FE-A1.png
+|   |   |   |   |-- df_tnk_random_forest_FE-A1_ing.png
+|   |   |   |   |-- df_tnk_random_forest_FE-A2.png
+|   |   |   |   |-- df_tnk_random_forest_FE-A2_ing.png
+|   |   |   |   |-- df_tnk_random_forest_FE-A3.png
+|   |   |   |   |-- df_tnk_random_forest_FE-A3_ing.png
+|   |   |   |   |-- df_tnk_xgboost_2x2.png
+|   |   |   |   |-- df_tnk_xgboost_2x2_ing.png
+|   |   |   |   |-- df_tnk_xgboost_FE-A0.png
+|   |   |   |   |-- df_tnk_xgboost_FE-A0_ing.png
+|   |   |   |   |-- df_tnk_xgboost_FE-A1.png
+|   |   |   |   |-- df_tnk_xgboost_FE-A1_ing.png
+|   |   |   |   |-- df_tnk_xgboost_FE-A2.png
+|   |   |   |   |-- df_tnk_xgboost_FE-A2_ing.png
+|   |   |   |   |-- df_tnk_xgboost_FE-A3.png
+|   |   |   |   |-- df_tnk_xgboost_FE-A3_ing.png
+|   |   |   |   |-- df_tum_random_forest_2x2.png
+|   |   |   |   |-- df_tum_random_forest_2x2_ing.png
+|   |   |   |   |-- df_tum_random_forest_FE-A0.png
+|   |   |   |   |-- df_tum_random_forest_FE-A0_ing.png
+|   |   |   |   |-- df_tum_random_forest_FE-A1.png
+|   |   |   |   |-- df_tum_random_forest_FE-A1_ing.png
+|   |   |   |   |-- df_tum_random_forest_FE-A2.png
+|   |   |   |   |-- df_tum_random_forest_FE-A2_ing.png
+|   |   |   |   |-- df_tum_random_forest_FE-A3.png
+|   |   |   |   |-- df_tum_random_forest_FE-A3_ing.png
+|   |   |   |   |-- df_tum_xgboost_2x2.png
+|   |   |   |   |-- df_tum_xgboost_2x2_ing.png
+|   |   |   |   |-- df_tum_xgboost_FE-A0.png
+|   |   |   |   |-- df_tum_xgboost_FE-A0_ing.png
+|   |   |   |   |-- df_tum_xgboost_FE-A1.png
+|   |   |   |   |-- df_tum_xgboost_FE-A1_ing.png
+|   |   |   |   |-- df_tum_xgboost_FE-A2.png
+|   |   |   |   |-- df_tum_xgboost_FE-A2_ing.png
+|   |   |   |   |-- df_tum_xgboost_FE-A3.png
+|   |   |   |   `-- df_tum_xgboost_FE-A3_ing.png
+|   |   |   |-- deney_ek_fe_shap_analizi.md
+|   |   |   |-- feature_engineering_experiment_record.json
+|   |   |   |-- feature_engineering_fold_metrics.csv
+|   |   |   |-- feature_engineering_oof_predictions.csv
+|   |   |   |-- feature_engineering_paired_comparison.csv
+|   |   |   `-- feature_engineering_performance_summary.csv
+|   |   |-- deney_f_shap
+|   |   |   |-- df_tnk_Random_Forest
+|   |   |   |   |-- ozellik_onemleri.csv
+|   |   |   |   |-- satir_bazli_shap_degerleri.csv
+|   |   |   |   |-- shap_bagimlilik_gemi_seyir_süresi_saat.png
+|   |   |   |   |-- shap_bagimlilik_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_kW.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_kW_ing.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_süre_çarpımı.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_süre_çarpımı_ing.png
+|   |   |   |   |-- shap_cubuk_grafigi.png
+|   |   |   |   |-- shap_cubuk_grafigi_ing.png
+|   |   |   |   |-- shap_dagilim_grafigi.png
+|   |   |   |   `-- shap_dagilim_grafigi_ing.png
+|   |   |   |-- df_tnk_XGBoost
+|   |   |   |   |-- ozellik_onemleri.csv
+|   |   |   |   |-- satir_bazli_shap_degerleri.csv
+|   |   |   |   |-- shap_bagimlilik_gemi_seyir_süresi_saat.png
+|   |   |   |   |-- shap_bagimlilik_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_kW.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_kW_ing.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_süre_çarpımı.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_süre_çarpımı_ing.png
+|   |   |   |   |-- shap_cubuk_grafigi.png
+|   |   |   |   |-- shap_cubuk_grafigi_ing.png
+|   |   |   |   |-- shap_dagilim_grafigi.png
+|   |   |   |   `-- shap_dagilim_grafigi_ing.png
+|   |   |   |-- df_tüm_Random_Forest
+|   |   |   |   |-- ozellik_onemleri.csv
+|   |   |   |   |-- satir_bazli_shap_degerleri.csv
+|   |   |   |   |-- shap_bagimlilik_gemi_seyir_süresi_saat.png
+|   |   |   |   |-- shap_bagimlilik_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_kW.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_kW_ing.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_süre_çarpımı.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_süre_çarpımı_ing.png
+|   |   |   |   |-- shap_cubuk_grafigi.png
+|   |   |   |   |-- shap_cubuk_grafigi_ing.png
+|   |   |   |   |-- shap_dagilim_grafigi.png
+|   |   |   |   `-- shap_dagilim_grafigi_ing.png
+|   |   |   |-- df_tüm_XGBoost
+|   |   |   |   |-- ozellik_onemleri.csv
+|   |   |   |   |-- satir_bazli_shap_degerleri.csv
+|   |   |   |   |-- shap_bagimlilik_gemi_seyir_süresi_saat.png
+|   |   |   |   |-- shap_bagimlilik_gemi_seyir_süresi_saat_ing.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_kW.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_kW_ing.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_süre_çarpımı.png
+|   |   |   |   |-- shap_bagimlilik_motor_gücü_süre_çarpımı_ing.png
+|   |   |   |   |-- shap_cubuk_grafigi.png
+|   |   |   |   |-- shap_cubuk_grafigi_ing.png
+|   |   |   |   |-- shap_dagilim_grafigi.png
+|   |   |   |   `-- shap_dagilim_grafigi_ing.png
+|   |   |   |-- duyarlılık_analizi
+|   |   |   |   |-- df_tnk_Random_Forest_A_urun_dahil
+|   |   |   |   |   |-- shap_degerleri.csv
+|   |   |   |   |   `-- shap_onem.csv
+|   |   |   |   |-- df_tnk_Random_Forest_B_urun_haric
+|   |   |   |   |   |-- shap_degerleri.csv
+|   |   |   |   |   `-- shap_onem.csv
+|   |   |   |   |-- df_tnk_XGBoost_A_urun_dahil
+|   |   |   |   |   |-- shap_degerleri.csv
+|   |   |   |   |   `-- shap_onem.csv
+|   |   |   |   |-- df_tnk_XGBoost_B_urun_haric
+|   |   |   |   |   |-- shap_degerleri.csv
+|   |   |   |   |   `-- shap_onem.csv
+|   |   |   |   |-- df_tüm_Random_Forest_A_urun_dahil
+|   |   |   |   |   |-- shap_degerleri.csv
+|   |   |   |   |   `-- shap_onem.csv
+|   |   |   |   |-- df_tüm_Random_Forest_B_urun_haric
+|   |   |   |   |   |-- shap_degerleri.csv
+|   |   |   |   |   `-- shap_onem.csv
+|   |   |   |   |-- df_tüm_XGBoost_A_urun_dahil
+|   |   |   |   |   |-- shap_degerleri.csv
+|   |   |   |   |   `-- shap_onem.csv
+|   |   |   |   |-- df_tüm_XGBoost_B_urun_haric
+|   |   |   |   |   |-- shap_degerleri.csv
+|   |   |   |   |   `-- shap_onem.csv
+|   |   |   |   |-- deney_manifesti.json
+|   |   |   |   |-- shap_agregasyon_karsilastirmasi.csv
+|   |   |   |   |-- shap_onem_donusturulmus_ozellik.csv
+|   |   |   |   |-- shap_onem_kaynak_ozellik.csv
+|   |   |   |   `-- shap_onem_kaynak_ozellik_duzeltilmis.csv
+|   |   |   |-- shap_deney_kaydi.json
+|   |   |   |-- tum_modeller_ozellik_onemleri_karsilastirma.csv
+|   |   |   `-- tum_modeller_ozellik_onemleri_uzun.csv
+|   |   `-- deney_fe_hpt
+|   |       |-- deney_kaydi.json
+|   |       |-- deney_kaydi_202061029.json
+|   |       |-- dis_kat_secimleri.csv
+|   |       |-- dis_kat_secimleri_20261029.csv
+|   |       |-- oof_tahminleri.csv
+|   |       |-- oof_tahminleri_20261029.csv
+|   |       |-- performans_ozeti.csv
+|   |       |-- performans_ozeti_20261029.csv
+|   |       |-- xgb_fe0_fe2_dis_kat.csv
+|   |       |-- xgb_fe0_fe2_eslestirilmis_karsilastirma.csv
+|   |       |-- xgb_fe0_fe2_oof_tahminleri.csv
+|   |       `-- xgb_fe0_fe2_pooled_oof.csv
+|   |-- ml_tanker_veri_seti.csv
+|   `-- ml_veri_seti.csv
+|-- kaynak_veri_seti
+|   |-- eski
+|   |   |-- 0526esayvsmay.xlsx
+|   |   |-- eesay0426vsnis.xlsx
+|   |   |-- ekran görüntüsü.docx
+|   |   |-- esay0626vs haz..xlsx
+|   |   |-- İzmit GTH Mayıs 2026 - Gemi Trafik Özet İstatistiği.xlsx
+|   |   `-- llimanici hareket0426-.xlsx
+|   |-- cikis0426.xlsx
+|   |-- cikis0526.xlsx
+|   |-- cikis0626.xlsx
+|   |-- ebek0426.xlsx
+|   |-- ebek0526.xlsx
+|   |-- ebek0626.xlsx
+|   `-- izmit_korfezi_ruzgar_dalga_akinti_2026.xlsx
+|-- keşif_çalışmaları
+|   |-- sf_gemi_trafik_istatistiği.xlsx
+|   |-- sf_limaniçi_hareket_20260925.xlsx
+|   `-- sf_üç_aylık_birkleştirilmiş_ham_veri.xlsx
+|-- proje_notları
+|   |-- 20260925_sorular.docx
+|   |-- 20260926_genel_ara_değerlendirme.docx
+|   |-- 20261027_genel_ara_değerlendirme.docx
+|   |-- Bilimsel makale ile ilgili soru ve yorumlar.docx
+|   |-- emisyon_sf_rapor.docx
+|   |-- Giriş yapan gemiler mi daha çok emisyon yaymış.docx
+|   |-- imo_emisyon_hava_gemi_koşulları_hesap.docx
+|   |-- Izmit_Korfezi_Emisyon_Formulleri_EPA_SSD_MSD_SM_Duzeltildi.docx
+|   |-- Izmit_Korfezi_EPA_Table_3_12_Nihai_Kategori_Eslestirmesi.docx
+|   `-- Peng_Table_1_AE_ME_Nihai_Kategori_Eslestirmesi.docx
+|-- proje_rapor
+|   |-- izmit_bay_vessel_traffic_data_co2_emission_estimation_en_v2.docx
+|   |-- izmit_bay_vessel_traffic_data_co2_emission_estimation_en_v2.md
+|   |-- izmit_bay_vessel_traffic_data_co2_emission_estimation_en_v2.pdf
+|   |-- izmit_korfezi_gemi_trafik_verileri_co2_emisyon_tahmini_tr_v2.docx
+|   |-- izmit_korfezi_gemi_trafik_verileri_co2_emisyon_tahmini_tr_v2.md
+|   `-- izmit_korfezi_gemi_trafik_verileri_co2_emisyon_tahmini_tr_v2.pdf
+|-- teknik_şartname
+|   |-- emisyon_proje_açıklama.docx
+|   |-- emisyon_teknik_şartname.docx
+|   `-- emisyon_teknik_şartname_yorumlar.docx
+|-- csv_file_paths.json
+|-- folder_paths.json
+|-- proje_envanter_özeti.json
+|-- proje_klasör_yapısı.txt
+`-- proje_kütüphane_listesi.json
